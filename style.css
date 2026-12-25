@@ -23,7 +23,7 @@ nav .name{font:700 20px/1.4 Gabarito,sans-serif;margin-right:auto}
 .button{background:var(--orange);color:var(--ink);font-weight:600;font-size:17px;padding:12px 20px;border-radius:10px;text-decoration:none}
 .button.quiet{background:var(--deep);color:#fff}.button:hover{background:#fff;color:var(--ink)}
 .arm{margin:0;align-self:end}
-canvas{display:block;width:100%;height:clamp(300px,58vh,560px);cursor:crosshair;touch-action:pan-y}
+canvas{display:block;width:100%;height:auto;aspect-ratio:13/10;max-height:560px;cursor:crosshair;touch-action:pan-y}
 figcaption{font-size:15px;padding:10px 0 16px}
 button{font:inherit;color:var(--lime);background:none;border:0;padding:10px 4px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
@@ -62,7 +62,7 @@ footer{background:var(--orange)}
 
 @media(max-width:820px){
  .opening,.paper,.study{grid-template-columns:minmax(0,1fr)}
- .opening{gap:0}.intro{padding:20px 0 8px}canvas{height:320px}
+ .opening{gap:0}.intro{padding:20px 0 8px}canvas{height:320px;aspect-ratio:auto}
  .study{gap:16px}.projects{grid-template-columns:minmax(0,1fr)}.gallery{gap:16px}
  .cv{grid-template-columns:minmax(0,1fr);gap:28px}.cv img{width:180px}
  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
