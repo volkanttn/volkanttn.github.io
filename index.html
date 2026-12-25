@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volkan Taştan</title>
+<meta name="description" content="Robotics and control engineer in Munich. Research and engineering projects by Volkan Taştan.">
+<meta property="og:title" content="Volkan Taştan">
+<meta property="og:description" content="Robotics and control engineer. Research, projects and experience.">
+<meta property="og:image" content="https://volkanttn.github.io/img/share.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <nav aria-label="Main">
+    <a class="name" href="#top">Volkan Taştan</a>
+    <a href="#research">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#personal">Personal work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="opening" id="top">
+    <div class="intro">
+      <h1>Merhaba, I’m Volkan! <span>I like robots that work with people and vehicles that drive themselves.</span></h1>
+      <p>I am a master’s student in Mechatronics, Robotics and Biomechanical Engineering at the Technical University of Munich, with a bachelor’s degree in Electrical and Electronics Engineering from METU. My work covers robot control, path planning and simulation.</p>
+      <p class="buttons"><a class="button" href="#research">Research</a><a class="button quiet" href="#projects">Projects</a></p>
+    </div>
+    <figure class="arm">
+      <canvas id="arm" role="img" aria-label="A two-joint robot arm drawing a duck. Drag on it to give the arm something else to draw."></canvas>
+      <figcaption>A two-joint arm solved with inverse kinematics. Drag to draw your own path. <button id="again" type="button">Reset</button></figcaption>
+    </figure>
+  </div>
+</header>
+
+<main id="main">
+<section id="research" class="band">
+  <h2>Research</h2>
+  <div class="paper">
+    <video controls muted loop playsinline preload="none" poster="img/clothoids.jpg" src="media/clothoids.mp4" aria-label="Animation of a vehicle taking a tight turn while candidate paths are fitted and checked"></video>
+    <div>
+      <h3>Drivable reference paths for tight urban turns</h3>
+      <p class="small">Conference paper, TOK 2026, pp. 390–395</p>
+      <p>Lane centerlines in HD maps can demand more curvature than a vehicle can follow. This method detects such turns and replaces the centerline with a five-clothoid path that keeps the full vehicle footprint inside the lane.</p>
+      <p class="small">With Basel Almolki, Sevda Sıla Yıldız and Klaus Werner Schmidt</p>
+      <p><a href="https://doi.org/10.5281/zenodo.24198156">Read the paper</a></p>
+    </div>
+  </div>
+  <dl class="figures">
+    <div><dt>tight-turn candidates evaluated, from two urban road networks</dt><dd>1463</dd></div>
+    <div><dt>geometric feasibility rate</dt><dd>97.33%</dd></div>
+    <div><dt>reduction in median peak curvature</dt><dd>About 40%</dd></div>
+  </dl>
+  <article class="study"><video controls muted loop playsinline preload="none" poster="img/mirmi-still.jpg" src="media/mirmi.mp4" aria-label="A Franka Emika Panda arm wiping a wavy surface with a sponge"></video>
+    <div><h3>Visuotactile cleaning of unknown 3D surfaces</h3><p class="small">TUM MIRMI, Munich. July to September 2025</p><p>The existing system could cover flat surfaces with a Franka Emika Panda arm. I helped extend it to unknown 3D surfaces, contributing to control, path planning, physical modeling, software and the end-effector design, and ran validation experiments.</p><p class="small">Supervised by Prof. Sami Haddadin and Kübra Karacan</p></div></article>
+  <article class="study"><video controls muted loop playsinline preload="none" poster="img/fin-still.jpg" src="media/fin.mp4" aria-label="3D model of the fin actuator being assembled and oscillating"></video>
+    <div><h3>Bio-inspired fin actuator</h3><p class="small">METU ROMER, Ankara. 2024</p><p>I built a 3D simulation workflow for an underwater fin actuator and evaluated design parameter ranges for stable oscillation. The work supported a thesis on the design, modeling and control of the actuator.</p><p class="small">Supervised by Assoc. Prof. Mustafa Mert Ankaralı and Atakan Durmaz</p></div></article>
+  <article class="study"><video controls muted loop playsinline preload="none" poster="img/planning-still.jpg" src="media/planning.mp4" aria-label="Planned vehicle positions around obstacles, stacked upward over time"></video>
+    <div><h3>Path planning for ground vehicles</h3><p class="small">METU ROMER, Ankara. 2024 to 2025</p><p>For a multi-vehicle autonomous ground vehicle project, I worked on path planning, hardware tests and the ROS workflow. I also taught lab members scientific 3D modeling, animation and simulation.</p><p class="small">Robotics Locomotion and Control Lab</p></div></article>
+  <p class="now"><strong>Current:</strong> volunteer student researcher on a human–robot interaction project at TUM’s Chair of Information-oriented Control.</p>
+</section>
+
+<section id="projects" class="band tint">
+  <h2>Projects</h2>
+  <article class="lead">
+    <img src="img/limb.webp" width="1587" height="677" loading="lazy" alt="System diagram: muscle signals are amplified, filtered, digitised and sent wirelessly to a computer, which controls a robotic arm">
+    <div><h3>Limb++: a human–machine interface for prosthetic limb control</h3>
+    <p>A robotic arm controlled in real time by muscle signals. Surface EMG electrodes and custom circuitry acquire the signals, which are then classified and sent to a 6-DOF arm. Contact detection limits the gripper’s force. In tests, the system reached 98% classification accuracy with an average delay of 1.5 seconds from muscle to motion.</p>
+    <p><a href="https://www.youtube.com/watch?v=nrAT0xRmLIc">Watch the project video</a></p>
+    <p class="small">With Ali Kağan Demir, Onat Feruz Özkaya, Yağmur Yanık, Muhammet Alperen Efiloğlu and Tarık Yusuf Özoğlu<br>Capstone project, 2025–2026. ROS, C++, Python</p></div>
+  </article>
+  <ul class="projects">
+    <li><video controls muted loop playsinline preload="none" poster="img/braking-still.jpg" src="media/braking.mp4" aria-label="Simulation of a blue car braking behind a red car that has hit a rock"></video>
+      <h3>Adaptive cruise control and emergency braking</h3>
+      <p>A model predictive controller that follows a target vehicle at a safe distance and avoids collisions within system constraints.</p>
+      <p class="small">Individual project<br>2026. MATLAB</p></li>
+    <li><img src="img/neuron.webp" width="1200" height="675" loading="lazy" alt="3D model of a neuron with ion channels along its axon">
+      <h3>Hodgkin–Huxley neuron model</h3>
+      <p>Simulated in Simulink and with my own fixed-step and variable-step solvers.</p>
+      <p><a href="https://www.youtube.com/watch?v=sfeHiaNkilk">Watch the visualization</a></p>
+      <p class="small">2026. MATLAB, Simulink</p></li>
+    <li><img src="img/ballbeam.webp" width="799" height="436" loading="lazy" alt="3D render of a servo-driven ball and beam mechanism">
+      <h3>Ball and beam control system</h3>
+      <p>A physical system with a GUI for choosing between PID and lead controllers and adjusting their parameters.</p>
+      <p class="small">With Lezgin Alimoğlu and Feyza Nur Söğüt<br>2025. C++, embedded software, mechanical design</p></li>
+    <li><img src="img/fpga.webp" width="698" height="340" loading="lazy" alt="Two pixel-art fighters on a screen, with health hearts and a timer">
+      <h3>Fighting game on an FPGA</h3>
+      <p>A two-player game based on FOOTSIES, implemented in hardware logic, with an additional player-versus-AI mode.</p>
+      <p class="small">With Feyza Nur Söğüt and Ege Berk Ziya<br>2025. Verilog</p></li>
+    <li><img src="img/photophone.webp" width="1200" height="675" loading="lazy" alt="Oscilloscope showing two sine waves">
+      <h3>Photophone</h3>
+      <p>Optical wireless audio transmission using only analog circuits, with automatic gain control and a signal quality indicator.</p>
+      <p class="small">With Hazar Dıraman<br>2024–2025. Analog electronics</p></li>
+    <li class="more"><h3>Robotics competitions</h3>
+      <p><strong>Simurone, first place.</strong> Drone path planning simulated in Simulink and Stateflow.</p><p class="small">2024</p>
+      <p><strong>Logistics robot duo, ITURO 2023.</strong> One robot reads images to generate a path. The other receives locations wirelessly, then picks and places items.</p>
+      <p class="small">With Anıl Budak, Anıl Pehlivan, Kayra Toprak Say and Deniz Petek<br>2023. C++, embedded software</p></li>
+  </ul>
+</section>
+
+<section id="experience" class="band">
+  <h2>Experience and education</h2>
+  <div class="cv">
+    <img src="img/volkan.webp" width="586" height="586" alt="Portrait of Volkan Taştan">
+    <ol>
+      <li><span>2026–now</span><div><h3>M.Sc. Mechatronics, Robotics and Biomechanical Engineering</h3><p>Technical University of Munich</p></div></li>
+      <li><span>2020–2026</span><div><h3>B.Sc. Electrical and Electronics Engineering</h3><p>Middle East Technical University, control option. GPA 3.47/4.0, ranked 37th of 396.</p></div></li>
+      <li><span>2025</span><div><h3>Research intern</h3><p>TUM MIRMI, Munich</p></div></li>
+      <li><span>2024–2025</span><div><h3>Undergraduate researcher</h3><p>METU ROMER, Center for Robotics and AI</p></div></li>
+      <li><span>2023</span><div><h3>Engineering intern, then part-time</h3><p>INFINIA Engineering, Ankara. Circuits and embedded software for interactive exhibits and entertainment.</p></div></li>
+      <li><span>2022</span><div><h3>Workshop intern</h3><p>Gönpa Elektronik, Istanbul</p></div></li>
+      <li><span>2020–2024</span><div><h3>Active member</h3><p>METU IEEE Robotics and Automation Society. Built ground vehicles, competed, and taught MATLAB and Simulink to newer members.</p></div></li>
+      <li><span>2022</span><div><h3>Management board member</h3><p>METU GATES, the game and animation society</p></div></li>
+    </ol>
+  </div>
+  <dl class="skills">
+    <div><dt>Code</dt><dd>C, C++, Python, C#, MATLAB, Verilog</dd></div>
+    <div><dt>Robotics and electronics</dt><dd>ROS, Simulink, Stateflow, Arduino, LTspice, EAGLE</dd></div>
+    <div><dt>Design and 3D</dt><dd>Blender, Unity, Siemens NX, Fusion 360, Photoshop</dd></div>
+    <div><dt>Languages</dt><dd>Turkish (native), English (IELTS 8.5), German (elementary)</dd></div>
+  </dl>
+</section>
+
+<section id="personal" class="band tint">
+  <h2>Personal work</h2>
+  <p class="wide">3D modeling and animation in Blender, made in my spare time.</p>
+  <div class="gallery">
+    <figure><img src="img/birdon.webp" width="1920" height="1080" loading="lazy" alt="Four bird characters from BirdOn"><figcaption>BirdOn, a game I am making</figcaption></figure>
+    <figure><img src="img/campfire.webp" width="1600" height="900" loading="lazy" alt="Characters around a campfire with a large furry beast behind them"><figcaption>Campfire, Don’t Starve fan art</figcaption></figure>
+    <figure class="animal"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/mole.webp"><img src="img/mole-loop.webp" width="470" height="407" loading="lazy" alt="A cartoon mole walking"></picture><figcaption>Mole</figcaption></figure>
+    <figure class="animal"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/snake.webp"><img src="img/snake-loop.webp" width="417" height="403" loading="lazy" alt="A cartoon snake striking"></picture><figcaption>Snake</figcaption></figure>
+    <figure class="animal"><img src="img/vulture.webp" width="500" height="436" loading="lazy" alt="A cartoon vulture"><figcaption>Vulture</figcaption></figure>
+    <figure><video controls muted loop playsinline preload="none" poster="img/octopus-still.jpg" src="media/octopus.mp4" aria-label="A giant octopus rising from the sea floor"></video><figcaption>Octopus, from a short animated film</figcaption></figure>
+    <figure><video controls muted loop playsinline preload="none" poster="img/seahorse-still.jpg" src="media/seahorse.mp4" aria-label="A smiling seahorse"></video><figcaption>Seahorse, from the same film</figcaption></figure>
+    <figure><video controls muted loop playsinline preload="none" poster="img/catfish-still.jpg" src="media/catfish.mp4" aria-label="A catfish in a dress is revealed"></video><figcaption>Catfish princess, from the same film</figcaption></figure>
+    <figure><img src="img/robot.webp" width="1200" height="675" loading="lazy" alt="A white robot with a round red eye"><figcaption>Robot character</figcaption></figure>
+    <figure><img src="img/donut.webp" width="1000" height="1000" loading="lazy" alt="A chocolate donut next to a glass of Turkish tea"><figcaption>Donut and Turkish tea</figcaption></figure>
+    <figure><img src="img/devrim.webp" width="1400" height="788" loading="lazy" alt="Glowing letters spelling DEVRİM across stadium stands at night"><figcaption>Devrim, METU’s stadium</figcaption></figure>
+    <figure class="full"><img src="img/eye.webp" width="1600" height="900" loading="lazy" alt="Two characters facing a giant flying eyeball at night"><figcaption>Giant eye, Don’t Starve Together fan art</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer id="contact" class="band">
+  <h2>Contact</h2>
+  <p class="links"><a href="mailto:volkan.tastan@metu.edu.tr">volkan.tastan@metu.edu.tr</a><a href="https://www.linkedin.com/in/volkantastan/">LinkedIn</a><a href="https://github.com/volkanttn">GitHub</a></p>
+</footer>
+<script src="arm.js"></script>
+<script src="video.js"></script>
+</body>
+</html>
