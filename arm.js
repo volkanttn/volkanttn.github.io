@@ -2,7 +2,7 @@
 {
 const cv=document.getElementById('arm'),g=cv.getContext('2d');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// The portrait: each line is one stroke of x,y points, smoothed into a curve. Stubble is a list of dots.
+// The portrait: each line is one stroke of x,y points, smoothed into a curve.
 const box={x:108,y:65,w:377,h:500};
 const strokes=[
  '200,318 203,345 207,365 216,386 232,406 252,423 272,435 292,441 310,442 330,438 350,428 365,413 379,393 392,375 398,350 401,314',
@@ -39,7 +39,6 @@ const strokes=[
  '380,437 389,458 399,476 402,512 400,564 385,549 364,531',
  '192,478 165,487 135,498 108,510',
  '399,476 430,487 460,500 485,512'];
-const stubble='214,364 216,373 222,379 226,388 234,388 232,380 246,379 253,374 258,381 258,389 249,388 251,396 239,397 245,407 254,408 254,416 262,412 264,420 273,415 270,406 278,406 275,396 265,397 267,386 285,397 293,397 295,405 301,411 306,416 313,409 318,401 324,407 321,417 329,418 324,428 314,425 311,432 305,426 296,432 285,430 286,421 295,420 288,411 303,401 329,396 337,398 338,389 348,387 356,388 359,396 365,402 371,394 365,387 362,380 371,381 378,383 382,372 388,361 353,378 350,396 348,404 342,411 335,408 344,420 338,426 351,415 356,409 372,425 360,437 368,447 363,460 350,461 337,454 348,446 338,471 325,474 308,467 307,454 320,454 294,460 284,453 271,452 274,465 255,463 247,450 259,446 242,437 232,448 228,426 273,427 293,473 270,354 277,349 272,344 266,345 260,351 287,348 295,346 308,348 320,346 328,348 334,346 340,351 348,353';
 const parse=s=>s.split(' ').map(q=>q.split(',').map(Number));
 let w=0,h=0,base,L1,L2,pen,queue=[],ink=[],down=false,visible=true,running=false,own=false;
 
@@ -57,7 +56,6 @@ function portrait(){
       for(let k=1;k<=8;k++){const t=k/8,f=j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t);put(f(0),f(1))}
     }
   }
-  for(const [x,y] of parse(stubble))put(x,y,{up:true,dot:true});
   out.push({x:w*.57,y:h*.08,up:true}); // move the arm out of the way when finished
   return out;
 }
@@ -93,7 +91,6 @@ function draw(){
   for(const p of ink)p.up?g.moveTo(p.x,p.y):g.lineTo(p.x,p.y);
   if(ink.length&&queue.length&&!queue[0].up)g.lineTo(pen.x,pen.y);
   g.stroke();
-  for(const p of ink)if(p.dot)dot(p,lw*.55,'#b9d63a');
   const dx=pen.x-base.x,dy=pen.y-base.y,d=Math.min(Math.hypot(dx,dy),L1+L2-1);
   const a=Math.atan2(dy,dx)+Math.acos(Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d))));
   const elbow={x:base.x+Math.cos(a)*L1,y:base.y+Math.sin(a)*L1},u=Math.max(.6,Math.min(1.15,w/560));
