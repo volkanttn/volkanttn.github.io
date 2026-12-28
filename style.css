@@ -62,12 +62,13 @@ footer{background:var(--orange)}
 
 @media(max-width:820px){
  .opening,.paper,.study{grid-template-columns:minmax(0,1fr)}
- .opening{gap:0}.intro{padding:20px 0 8px}canvas{height:320px;aspect-ratio:auto}
+ .opening{gap:0}.intro{padding:20px 0 8px}canvas{max-height:420px}
  .study{gap:16px}.projects{grid-template-columns:minmax(0,1fr)}.gallery{gap:16px}
  .cv{grid-template-columns:minmax(0,1fr);gap:28px}.cv img{width:180px}
  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:560px){
+ canvas{width:calc(100% + 40px);margin-left:-20px;aspect-ratio:1.17}
  nav{gap:0 18px}nav .name{width:100%}
  .figures{grid-template-columns:minmax(0,1fr);gap:18px}
  .cv li{grid-template-columns:minmax(0,1fr);gap:0}
